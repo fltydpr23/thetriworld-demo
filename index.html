@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tri World — Triathlon & Performance Gear India</title>
+<meta name="description" content="India's premier triathlon store. Shop Garmin, COROS, 2XU, Oakley, Brooks. Premium gear for runners, cyclists, and triathletes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --orange: #ff6b35;
+    --orange-dark: #e85a2a;
+    --lime: #7bc043;
+    --cyan: #1fa3f0;
+    --gray: #1a1a1a;
+    --gray-mid: #2e2e2e;
+    --gray-light: #888;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Syne', sans-serif;
+    --font-text: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--orange);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.12s ease, width 0.2s, height 0.2s, opacity 0.2s;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(200,255,0,0.08);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .nav-logo-dot {
+    width: 8px; height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(245,244,240,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-actions {
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--black);
+    padding: 9px 22px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .nav-cta:hover { background: var(--white); transform: translateY(-1px); }
+
+  .nav-cart {
+    color: var(--white); font-size: 20px;
+    background: none; border: none; cursor: none;
+    position: relative;
+  }
+
+  .cart-count {
+    position: absolute; top: -6px; right: -6px;
+    background: var(--orange); color: var(--black);
+    font-size: 9px; font-weight: 800;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-body);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,255,0,0.1);
+    border: 1px solid rgba(200,255,0,0.3);
+    padding: 6px 14px;
+    font-size: 11px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    color: var(--white);
+  }
+
+  .hero-title .accent { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.65;
+    color: rgba(245,244,240,0.6);
+    max-width: 420px;
+    margin-bottom: 44px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--black);
+    padding: 16px 36px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: white;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+    opacity: 0.1;
+  }
+
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,255,0,0.3); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 36px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    border: 1px solid rgba(245,244,240,0.25);
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  .hero-stats {
+    display: flex; gap: 40px;
+  }
+
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    color: rgba(245,244,240,0.45);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(200,255,0,0.06) 0%, transparent 60%),
+      url('https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=1200&q=80') center/cover no-repeat;
+    filter: brightness(0.7) contrast(1.1);
+  }
+
+  .hero-visual-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--black) 0%, transparent 40%);
+  }
+
+  .hero-scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,244,240,0.35);
+    font-family: var(--font-body); font-weight: 600;
+    z-index: 2;
+  }
+
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(var(--orange), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--orange);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex; gap: 60px;
+    animation: ticker 25s linear infinite;
+  }
+
+  .ticker-inner span {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--black);
+  }
+
+  .ticker-dot {
+    font-size: 8px;
+    opacity: 0.5;
+    align-self: center;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 80px; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--orange);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 5vw, 70px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: rgba(245,244,240,0.55);
+    max-width: 480px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    padding: 80px;
+    background: var(--gray);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .trust-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .trust-number {
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .trust-number-label {
+    font-size: 14px;
+    color: rgba(245,244,240,0.55);
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .brand-logos {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 60px;
+    padding-top: 50px;
+  }
+
+  .brand-logo-item {
+    padding: 20px 40px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .brand-logo-item:last-child { border-right: none; }
+
+  .brand-logo-text {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: rgba(245,244,240,0.25);
+    transition: color 0.3s;
+  }
+
+  .brand-logo-item:hover .brand-logo-text { color: var(--white); }
+
+  /* ── SHOP BY SPORT ── */
+  .sport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .sport-card {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  .sport-card-bg {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s;
+    filter: brightness(0.5) saturate(0.8);
+  }
+
+  .sport-card:hover .sport-card-bg {
+    transform: scale(1.06);
+    filter: brightness(0.4) saturate(0.6);
+  }
+
+  .sport-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%);
+  }
+
+  .sport-card-accent {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .sport-card:hover .sport-card-accent { transform: scaleX(1); }
+
+  .sport-card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 40px 36px;
+  }
+
+  .sport-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .sport-card:hover .sport-icon { transform: scale(1.2); }
+
+  .sport-name {
+    font-family: var(--font-display);
+    font-size: 42px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .sport-desc {
+    font-size: 13px;
+    color: rgba(245,244,240,0.6);
+    font-weight: 300;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .sport-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .sport-cta:hover { gap: 16px; }
+
+  .sport-arrow {
+    width: 20px; height: 1px;
+    background: var(--orange);
+    position: relative;
+  }
+
+  .sport-arrow::after {
+    content: '';
+    position: absolute; right: 0; top: -3px;
+    width: 6px; height: 6px;
+    border-top: 1px solid var(--orange);
+    border-right: 1px solid var(--orange);
+    transform: rotate(45deg);
+  }
+
+  /* ── FEATURED PRODUCTS ── */
+  .products-section {
+    background: var(--black);
+  }
+
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  .product-tabs {
+    display: flex; gap: 4px;
+    margin-bottom: 48px;
+  }
+
+  .product-tab {
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: rgba(245,244,240,0.45);
+    cursor: none;
+    transition: all 0.2s;
+  }
+
+  .product-tab.active, .product-tab:hover {
+    background: var(--orange);
+    color: var(--black);
+    border-color: var(--orange);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .product-card {
+    background: var(--gray);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: none;
+  }
+
+  .product-card:hover { transform: translateY(-4px); }
+
+  .product-badge {
+    position: absolute; top: 16px; left: 16px;
+    padding: 5px 12px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .badge-hot { background: var(--orange); color: var(--black); }
+  .badge-new { background: var(--white); color: var(--black); }
+  .badge-low { background: #ff4040; color: white; }
+  .badge-sale { background: #8b5cf6; color: white; }
+
+  .product-image {
+    width: 100%; height: 260px;
+    background-size: cover; background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-image::after {
+    content: 'QUICK ADD +';
+    position: absolute; inset: 0;
+    background: rgba(200,255,0,0.92);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .product-card:hover .product-image::after { opacity: 1; }
+
+  .product-info {
+    padding: 20px 20px 24px;
+  }
+
+  .product-brand {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .product-price-row {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .product-price {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .product-price-old {
+    font-size: 13px;
+    color: rgba(245,244,240,0.35);
+    text-decoration: line-through;
+  }
+
+  .product-stars {
+    font-size: 10px;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin-top: 8px;
+  }
+
+  .product-stock {
+    margin-top: 10px;
+  }
+
+  .stock-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .stock-fill {
+    height: 100%;
+    background: var(--orange);
+    border-radius: 1px;
+  }
+
+  .stock-text {
+    font-size: 10px;
+    color: rgba(245,244,240,0.4);
+    margin-top: 5px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-section {
+    background: var(--gray);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .edu-visual {
+    position: relative;
+  }
+
+  .edu-image {
+    width: 100%; height: 480px;
+    background: url('https://images.unsplash.com/photo-1530259152377-3a014e1092a7?w=800&q=80') center/cover;
+    filter: brightness(0.75);
+  }
+
+  .edu-image-label {
+    position: absolute; bottom: 24px; left: 24px;
+    background: var(--orange);
+    color: var(--black);
+    padding: 10px 20px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .roadmap {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .roadmap-step {
+    display: grid; grid-template-columns: 60px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: rgba(200,255,0,0.2);
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .roadmap-step:hover .step-num { color: var(--orange); }
+
+  .step-title {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: rgba(245,244,240,0.5);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .step-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px;
+    color: var(--orange);
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: gap 0.2s;
+  }
+
+  .step-link:hover { gap: 14px; }
+
+  /* ── PERFORMANCE EDGE ── */
+  .edge-section {
+    background: var(--black);
+  }
+
+  .edge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .edge-card {
+    background: var(--gray);
+    padding: 40px 32px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edge-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .edge-card:hover { background: #222; }
+  .edge-card:hover::before { transform: scaleX(1); }
+
+  .edge-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .edge-title {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .edge-desc {
+    font-size: 13px;
+    color: rgba(245,244,240,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    background: var(--gray);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .testimonial-card {
+    background: var(--black);
+    padding: 40px 36px;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: var(--orange);
+    line-height: 0.6;
+    margin-bottom: 24px;
+    opacity: 0.6;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,244,240,0.75);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 28px;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background-size: cover;
+    border: 2px solid var(--orange);
+  }
+
+  .author-name {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .author-detail {
+    font-size: 11px;
+    color: var(--orange);
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── BUNDLE ── */
+  .bundle-section {
+    background: linear-gradient(135deg, #0a0a0a 0%, #0f1a00 50%, #0a0a0a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bundle-section::before {
+    content: 'BUNDLE';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 300px;
+    color: rgba(200,255,0,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .bundle-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,255,0,0.1);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .bundle-card:hover {
+    border-color: rgba(200,255,0,0.35);
+    background: rgba(200,255,0,0.04);
+  }
+
+  .bundle-tag {
+    position: absolute; top: 0; right: 40px;
+    background: var(--orange);
+    color: var(--black);
+    padding: 8px 16px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .bundle-name {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .bundle-tagline {
+    font-size: 13px;
+    color: rgba(245,244,240,0.5);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .bundle-items {
+    list-style: none;
+    margin-bottom: 32px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .bundle-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+    color: rgba(245,244,240,0.7);
+  }
+
+  .bundle-item::before {
+    content: '✓';
+    color: var(--orange);
+    font-weight: 800;
+    font-size: 12px;
+  }
+
+  .bundle-price-row {
+    display: flex; align-items: baseline; gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .bundle-price {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--orange);
+  }
+
+  .bundle-savings {
+    font-size: 13px;
+    color: rgba(245,244,240,0.45);
+    text-decoration: line-through;
+  }
+
+  .bundle-save-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--black);
+    background: var(--orange);
+    padding: 3px 8px;
+  }
+
+  /* ── COMMUNITY ── */
+  .community-section {
+    background: var(--black);
+    padding: 100px 0;
+  }
+
+  .community-inner {
+    padding: 0 80px;
+  }
+
+  .race-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .race-card {
+    background: var(--gray);
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .race-card:hover { transform: translateY(-6px); }
+
+  .race-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.75);
+    position: relative;
+  }
+
+  .race-tag {
+    position: absolute; bottom: 16px; left: 16px;
+    background: var(--orange);
+    color: var(--black);
+    padding: 5px 12px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .race-content {
+    padding: 24px 24px 28px;
+  }
+
+  .race-title {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .race-desc {
+    font-size: 13px;
+    color: rgba(245,244,240,0.5);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .race-link {
+    font-size: 11px;
+    color: var(--orange);
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--orange);
+    padding: 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cta-banner-left { }
+
+  .cta-banner-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 4vw, 60px);
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .cta-banner-sub {
+    font-size: 15px;
+    color: rgba(10,10,10,0.6);
+    font-weight: 300;
+  }
+
+  .btn-dark {
+    background: var(--black);
+    color: var(--orange);
+    padding: 18px 44px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-dark:hover { background: var(--gray); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray);
+    padding: 80px 80px 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand { }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(245,244,240,0.4);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 280px;
+    margin-bottom: 28px;
+  }
+
+  .footer-social {
+    display: flex; gap: 12px;
+  }
+
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: rgba(245,244,240,0.5);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .social-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    transform: translateY(-2px);
+  }
+
+  .footer-col-title {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(245,244,240,0.45);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(245,244,240,0.25);
+    font-weight: 300;
+  }
+
+  .footer-india {
+    font-size: 12px;
+    color: rgba(245,244,240,0.25);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .flag { font-size: 14px; }
+
+  /* ── NEWSLETTER BAR ── */
+  .newsletter-bar {
+    background: rgba(200,255,0,0.06);
+    border: 1px solid rgba(200,255,0,0.15);
+    padding: 28px 40px;
+    display: flex; align-items: center; gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .newsletter-text {
+    flex: 1;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .newsletter-text span { color: var(--orange); }
+
+  .newsletter-form {
+    display: flex; gap: 0;
+  }
+
+  .newsletter-input {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-right: none;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--white);
+    font-family: var(--font-text);
+    width: 240px;
+    outline: none;
+  }
+
+  .newsletter-input::placeholder { color: rgba(245,244,240,0.3); }
+
+  .newsletter-btn {
+    background: var(--orange);
+    color: var(--black);
+    border: none;
+    padding: 12px 24px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.2s;
+  }
+
+  .newsletter-btn:hover { background: var(--white); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { grid-template-columns: 1fr; min-height: 100vh; }
+    .hero-left { padding: 80px 24px 40px; }
+    .hero-right { height: 300px; position: relative; }
+    .hero-visual-overlay { background: linear-gradient(180deg, rgba(10,10,10,0.5) 0%, var(--black) 100%); }
+    .hero-stats { gap: 24px; }
+    .sport-grid { grid-template-columns: 1fr; }
+    .sport-card { height: 360px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .edge-grid { grid-template-columns: repeat(2, 1fr); }
+    .edu-grid { grid-template-columns: 1fr; }
+    .bundle-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .race-grid { grid-template-columns: 1fr; }
+    .cta-banner { flex-direction: column; padding: 60px 24px; align-items: flex-start; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    footer { padding: 60px 24px 32px; }
+    .trust-bar { padding: 60px 24px; }
+    .brand-logos { gap: 0; }
+    .brand-logo-item { padding: 16px 20px; }
+    .newsletter-bar { flex-direction: column; padding: 24px; }
+    .newsletter-form { width: 100%; }
+    .newsletter-input { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    THE TRI WORLD
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sport">Running</a></li>
+    <li><a href="#sport">Cycling</a></li>
+    <li><a href="#sport">Swimming</a></li>
+    <li><a href="#products">Gear</a></li>
+    <li><a href="#edu">Beginners</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#products" class="nav-cta">Shop Now</a>
+    <button class="nav-cart">
+      🛒
+      <span class="cart-count">3</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🇮🇳 Trusted by 12K+ Indian Triathletes</div>
+    <h1 class="hero-title">
+      RACE READY<br>
+      GEAR FOR<br>
+      THE <span class="accent">TRI WORLD</span><br>
+      ATHLETE.
+    </h1>
+    <p class="hero-sub">Every rep, every km, every race — gear that matches your ambition. For runners, cyclists, and triathletes who refuse to compromise.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Gear →</a>
+      <a href="#edu" class="btn-ghost">New to Tri?</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">12K+</div>
+        <div class="hero-stat-label">Athletes Equipped</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">40+</div>
+        <div class="hero-stat-label">Premium Brands</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">48h</div>
+        <div class="hero-stat-label">Delivery Pan-India</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <div class="hero-visual-overlay"></div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>GARMIN</span><span class="ticker-dot">◆</span>
+    <span>COROS</span><span class="ticker-dot">◆</span>
+    <span>2XU</span><span class="ticker-dot">◆</span>
+    <span>OAKLEY</span><span class="ticker-dot">◆</span>
+    <span>WAHOO</span><span class="ticker-dot">◆</span>
+    <span>BROOKS</span><span class="ticker-dot">◆</span>
+    <span>CERVÉLO</span><span class="ticker-dot">◆</span>
+    <span>MAURTEN</span><span class="ticker-dot">◆</span>
+    <span>GARMIN</span><span class="ticker-dot">◆</span>
+    <span>COROS</span><span class="ticker-dot">◆</span>
+    <span>2XU</span><span class="ticker-dot">◆</span>
+    <span>OAKLEY</span><span class="ticker-dot">◆</span>
+    <span>WAHOO</span><span class="ticker-dot">◆</span>
+    <span>BROOKS</span><span class="ticker-dot">◆</span>
+    <span>CERVÉLO</span><span class="ticker-dot">◆</span>
+    <span>MAURTEN</span><span class="ticker-dot">◆</span>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<section class="trust-bar" id="trust">
+  <div class="trust-header fade-up">
+    <div class="trust-number">12,400+</div>
+    <div class="trust-number-label">Athletes trust Apex for race day</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:900px;margin:0 auto;" class="fade-up">
+    <div style="background:rgba(255,255,255,0.03);padding:32px;text-align:center;border-top:2px solid var(--orange)">
+      <div style="font-family:var(--font-display);font-size:36px;color:var(--orange)">★★★★★</div>
+      <div style="font-size:14px;color:rgba(245,244,240,0.6);margin-top:8px;font-weight:300">"Fastest delivery and 100% authentic gear. Apex is my first stop before every race."</div>
+      <div style="font-size:11px;color:var(--orange);font-family:var(--font-body);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:16px">Rahul M. · IronMan Finisher</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.03);padding:32px;text-align:center;border-top:2px solid var(--orange)">
+      <div style="font-family:var(--font-display);font-size:36px;color:var(--orange)">★★★★★</div>
+      <div style="font-size:14px;color:rgba(245,244,240,0.6);margin-top:8px;font-weight:300">"Shaved 8 minutes off my half-marathon with the right gear advice from Apex's team."</div>
+      <div style="font-size:11px;color:var(--orange);font-family:var(--font-body);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:16px">Priya S. · Sub-2hr Half Marathoner</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.03);padding:32px;text-align:center;border-top:2px solid var(--orange)">
+      <div style="font-family:var(--font-display);font-size:36px;color:var(--orange)">★★★★★</div>
+      <div style="font-size:14px;color:rgba(245,244,240,0.6);margin-top:8px;font-weight:300">"Finally a store that understands the Indian triathlete. Expert recommendations, zero BS."</div>
+      <div style="font-size:11px;color:var(--orange);font-family:var(--font-body);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:16px">Arun K. · 70.3 Athlete, Chennai</div>
+    </div>
+  </div>
+  <div class="brand-logos fade-up">
+    <div class="brand-logo-item"><div class="brand-logo-text">GARMIN</div></div>
+    <div class="brand-logo-item"><div class="brand-logo-text">COROS</div></div>
+    <div class="brand-logo-item"><div class="brand-logo-text">WAHOO</div></div>
+    <div class="brand-logo-item"><div class="brand-logo-text">OAKLEY</div></div>
+    <div class="brand-logo-item"><div class="brand-logo-text">2XU</div></div>
+    <div class="brand-logo-item"><div class="brand-logo-text">BROOKS</div></div>
+  </div>
+</section>
+
+<!-- SHOP BY SPORT -->
+<section id="sport" style="padding:0;">
+  <div style="padding:100px 80px 40px;" class="fade-up">
+    <div class="section-label">Gear By Discipline</div>
+    <h2 class="section-title">SHOP YOUR SPORT</h2>
+    <p class="section-sub">Whether you're logging swim laps, crushing climbs, or chasing a new PR — your gear starts here.</p>
+  </div>
+  <div class="sport-grid">
+    <div class="sport-card fade-up">
+      <div class="sport-card-bg" style="background-image:url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80')"></div>
+      <div class="sport-card-overlay"></div>
+      <div class="sport-card-accent"></div>
+      <div class="sport-card-content">
+        <span class="sport-icon">🏃</span>
+        <div class="sport-name">RUNNING</div>
+        <div class="sport-desc">Race-grade shoes, GPS watches, compression gear, and nutrition for every distance.</div>
+        <a href="#products" class="sport-cta">Explore Running <span class="sport-arrow"></span></a>
+      </div>
+    </div>
+    <div class="sport-card fade-up">
+      <div class="sport-card-bg" style="background-image:url('https://images.unsplash.com/photo-1534787238916-9ba6764efd4f?w=800&q=80')"></div>
+      <div class="sport-card-overlay"></div>
+      <div class="sport-card-accent"></div>
+      <div class="sport-card-content">
+        <span class="sport-icon">🚴</span>
+        <div class="sport-name">CYCLING</div>
+        <div class="sport-desc">Smart trainers, cycling computers, helmets, and performance kit for road and triathlon.</div>
+        <a href="#products" class="sport-cta">Explore Cycling <span class="sport-arrow"></span></a>
+      </div>
+    </div>
+    <div class="sport-card fade-up">
+      <div class="sport-card-bg" style="background-image:url('https://images.unsplash.com/photo-1530259152377-3a014e1092a7?w=800&q=80')"></div>
+      <div class="sport-card-overlay"></div>
+      <div class="sport-card-accent"></div>
+      <div class="sport-card-content">
+        <span class="sport-icon">🏊</span>
+        <div class="sport-name">SWIMMING</div>
+        <div class="sport-desc">Open-water wetsuits, drag suits, swim buoys, and caps built for speed and comfort.</div>
+        <a href="#products" class="sport-cta">Explore Swimming <span class="sport-arrow"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section" id="products" style="padding:100px 80px;">
+  <div class="products-header fade-up">
+    <div>
+      <div class="section-label">Curated For You</div>
+      <h2 class="section-title">BESTSELLERS</h2>
+    </div>
+    <a href="#" style="font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);text-decoration:none;">View All →</a>
+  </div>
+
+  <div class="product-tabs fade-up">
+    <button class="product-tab active">All</button>
+    <button class="product-tab">Running</button>
+    <button class="product-tab">Cycling</button>
+    <button class="product-tab">Wearables</button>
+    <button class="product-tab">Nutrition</button>
+  </div>
+
+  <div class="product-grid fade-up">
+
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-badge badge-hot">🔥 Bestseller</div>
+      <div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1523395243481-163f8f6155ab?w=600&q=80')"></div>
+      <div class="product-info">
+        <div class="product-brand">Garmin</div>
+        <div class="product-name">Forerunner 965 GPS Triathlon Watch</div>
+        <div class="product-price-row">
+          <span class="product-price">₹52,990</span>
+          <span class="product-price-old">₹59,900</span>
+        </div>
+        <div class="product-stars">★★★★★ (214)</div>
+        <div class="product-stock">
+          <div class="stock-bar"><div class="stock-fill" style="width:22%"></div></div>
+          <div class="stock-text">Only 4 left</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-badge badge-new">New</div>
+      <div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80')"></div>
+      <div class="product-info">
+        <div class="product-brand">Brooks</div>
+        <div class="product-name">Ghost 16 Road Running Shoe</div>
+        <div class="product-price-row">
+          <span class="product-price">₹14,995</span>
+        </div>
+        <div class="product-stars">★★★★★ (89)</div>
+        <div class="product-stock">
+          <div class="stock-bar"><div class="stock-fill" style="width:55%"></div></div>
+          <div class="stock-text">In stock</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-badge badge-sale">Save ₹2,200</div>
+      <div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80')"></div>
+      <div class="product-info">
+        <div class="product-brand">COROS</div>
+        <div class="product-name">PACE 3 GPS Sport Watch</div>
+        <div class="product-price-row">
+          <span class="product-price">₹19,799</span>
+          <span class="product-price-old">₹21,999</span>
+        </div>
+        <div class="product-stars">★★★★★ (176)</div>
+        <div class="product-stock">
+          <div class="stock-bar"><div class="stock-fill" style="width:30%"></div></div>
+          <div class="stock-text">6 units remaining</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-badge badge-hot">Trending</div>
+      <div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?w=600&q=80')"></div>
+      <div class="product-info">
+        <div class="product-brand">2XU</div>
+        <div class="product-name">Compression Trisuit — Race Edition</div>
+        <div class="product-price-row">
+          <span class="product-price">₹12,500</span>
+        </div>
+        <div class="product-stars">★★★★☆ (62)</div>
+        <div class="product-stock">
+          <div class="stock-bar"><div class="stock-fill" style="width:70%"></div></div>
+          <div class="stock-text">In stock</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <div class="product-badge badge-new">New</div>
+      <div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80')"></div>
+      <div class="product-info">
+        <div class="product-brand">Wahoo</div>
+        <div class="product-name">KICKR CORE Smart Trainer</div>
+        <div class="product-price-row">
+          <span class="product-price">₹44,200</span>
+        </div>
+        <div class="product-stars">★★★★★ (41)</div>
+        <div class="product-stock">
+          <div class="stock-bar"><div class="stock-fill" style="width:40%"></div></div>
+          <div class="stock-text">In stock</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card">
+      <div class="product-badge badge-low">Last Few</div>
+      <div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1508400132005-cd9699a5413a?w=600&q=80')"></div>
+      <div class="product-info">
+        <div class="product-brand">Oakley</div>
+        <div class="product-name">Radar EV Path Cycling Sunglasses</div>
+        <div class="product-price-row">
+          <span class="product-price">₹15,790</span>
+        </div>
+        <div class="product-stars">★★★★★ (93)</div>
+        <div class="product-stock">
+          <div class="stock-bar"><div class="stock-fill" style="width:12%"></div></div>
+          <div class="stock-text">Only 2 left — act fast</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card">
+      <div class="product-image" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80')"></div>
+      <div class="product-info">
+        <div class="product-brand">Maurten</div>
+        <div class="product-name">Gel 100 Energy — 10 Pack</div>
+        <div class="product-price-row">
+          <span class="product-price">₹3,200</span>
+        </div>
+        <div class="product-stars">★★★★★ (340)</div>
+        <div class="product-stock">
+          <div class="stock-bar"><div class="stock-fill" style="width:80%"></div></div>
+          <div class="stock-text">In stock</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card" style="background:var(--orange);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:40px;text-align:center;cursor:none;">
+      <div style="font-size:40px">🏆</div>
+      <div style="font-family:var(--font-display);font-size:28px;color:var(--black);letter-spacing:1px;">VIEW ALL<br>PRODUCTS</div>
+      <div style="font-size:12px;color:rgba(10,10,10,0.6);font-weight:300">200+ race-tested products in stock</div>
+      <a href="#" style="background:var(--black);color:var(--orange);padding:12px 28px;font-family:var(--font-body);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-decoration:none;margin-top:8px;">Browse All →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUNDLES -->
+<section class="bundle-section" id="bundles" style="padding:100px 80px;">
+  <div class="fade-up">
+    <div class="section-label">Curated Kits</div>
+    <h2 class="section-title">RACE READY BUNDLES</h2>
+    <p class="section-sub">Stop guessing what you need. Our expert-built kits give you everything, nothing wasted.</p>
+  </div>
+  <div class="bundle-grid fade-up">
+    <div class="bundle-card">
+      <div class="bundle-tag">SAVE ₹4,800</div>
+      <div class="bundle-name">SPRINT STARTER</div>
+      <div class="bundle-tagline">Everything a first-timer needs to cross the finish line with confidence.</div>
+      <ul class="bundle-items">
+        <li class="bundle-item">COROS PACE 3 GPS Watch</li>
+        <li class="bundle-item">2XU Compression Shorts</li>
+        <li class="bundle-item">Brooks Ghost 16 Running Shoe</li>
+        <li class="bundle-item">Maurten Gel 100 (10-pack)</li>
+        <li class="bundle-item">Apex Tri Bag</li>
+      </ul>
+      <div class="bundle-price-row">
+        <span class="bundle-price">₹52,490</span>
+        <span class="bundle-savings">₹57,290</span>
+        <span class="bundle-save-label">Save 8%</span>
+      </div>
+      <a href="#" class="btn-primary">Build This Kit →</a>
+    </div>
+    <div class="bundle-card">
+      <div class="bundle-tag">MOST POPULAR</div>
+      <div class="bundle-name">IRON WARRIOR</div>
+      <div class="bundle-tagline">Full-distance performance. For the athlete ready to go long and go fast.</div>
+      <ul class="bundle-items">
+        <li class="bundle-item">Garmin Forerunner 965</li>
+        <li class="bundle-item">Wahoo KICKR CORE Trainer</li>
+        <li class="bundle-item">Oakley Radar EV Sunglasses</li>
+        <li class="bundle-item">2XU Trisuit Race Edition</li>
+        <li class="bundle-item">Maurten 10-gel Pack + Drink Mix</li>
+      </ul>
+      <div class="bundle-price-row">
+        <span class="bundle-price">₹1,17,480</span>
+        <span class="bundle-savings">₹1,26,480</span>
+        <span class="bundle-save-label">Save 7%</span>
+      </div>
+      <a href="#" class="btn-primary">Build This Kit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="edu" style="padding:100px 80px;">
+  <div class="fade-up">
+    <div class="section-label">For Beginners</div>
+    <h2 class="section-title">NEW TO TRIATHLON?</h2>
+    <p class="section-sub">We were there once. Here's the honest gear roadmap — no upsell, no overwhelm. Just what you actually need to start.</p>
+  </div>
+  <div class="edu-grid fade-up">
+    <div class="edu-visual">
+      <div class="edu-image"></div>
+      <div class="edu-image-label">START HERE</div>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Track Your Training</div>
+          <div class="step-desc">A GPS watch is your most important investment. It tracks swim, bike, and run data — and keeps you honest. The COROS PACE 3 is our top beginner pick under ₹20k.</div>
+          <a href="#products" class="step-link">Shop GPS Watches →</a>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Get the Right Running Shoes</div>
+          <div class="step-desc">Not all running shoes are created equal. You need a neutral cushioning shoe for long training runs and something fast for race day. We'll help you pick the right pair.</div>
+          <a href="#products" class="step-link">Shop Running Shoes →</a>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Nail Your Nutrition</div>
+          <div class="step-desc">Bonking mid-race is real. Maurten gels and hydration mixes are what the world's best use — now available in India. Start practicing in training, never on race day.</div>
+          <a href="#products" class="step-link">Shop Nutrition →</a>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Compression & Recovery</div>
+          <div class="step-desc">2XU compression wear reduces muscle fatigue during the run leg — a game-changer for back-half performance. Your legs will thank you at kilometre 8 of the run.</div>
+          <a href="#products" class="step-link">Shop Compression →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE EDGE -->
+<section class="edge-section" id="edge" style="padding:100px 80px;">
+  <div class="fade-up">
+    <div class="section-label">Why Apex</div>
+    <h2 class="section-title">THE THE TRI WORLD EDGE</h2>
+    <p class="section-sub">We don't just sell gear. We equip athletes who take this seriously.</p>
+  </div>
+  <div class="edge-grid fade-up">
+    <div class="edge-card">
+      <span class="edge-icon">⚡</span>
+      <div class="edge-title">48-Hour Pan-India Delivery</div>
+      <div class="edge-desc">Race next weekend? Order by Thursday. Our logistics guarantee your gear arrives ready to race — anywhere in India.</div>
+    </div>
+    <div class="edge-card">
+      <span class="edge-icon">🔒</span>
+      <div class="edge-title">100% Authentic Gear</div>
+      <div class="edge-desc">Every product is sourced directly from authorized distributors. No grey market. No compromises. Warranty honored on every item.</div>
+    </div>
+    <div class="edge-card">
+      <span class="edge-icon">🧠</span>
+      <div class="edge-title">Expert Curation</div>
+      <div class="edge-desc">Our team is made up of active triathletes and runners. We only list gear we'd train and race in ourselves.</div>
+    </div>
+    <div class="edge-card">
+      <span class="edge-icon">🤝</span>
+      <div class="edge-title">Free Returns + Support</div>
+      <div class="edge-desc">Not the right fit? Free returns within 14 days. Our athlete support team is available via WhatsApp — real humans, no bots.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials" style="padding:100px 80px;">
+  <div class="fade-up">
+    <div class="section-label">Athlete Stories</div>
+    <h2 class="section-title">REAL ATHLETES.<br>REAL RESULTS.</h2>
+  </div>
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Trained 14 weeks for my first full Ironman using gear I got from Apex. The Garmin 965 and Wahoo KICKR combo changed how I structured my training completely. Finished in 11:42.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:linear-gradient(135deg,#c8ff00,#60a500)"></div>
+        <div>
+          <div class="author-name">Karthik Venkat</div>
+          <div class="author-detail">IronMan Finisher · Bengaluru</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">I run 80km+ a week and the Brooks Ghost 16 is the best daily trainer I've ever owned. Apex had it in my size when everyone else was out of stock. That says everything.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:linear-gradient(135deg,#ff6040,#c83000)"></div>
+        <div>
+          <div class="author-name">Divya Nair</div>
+          <div class="author-detail">Sub-20 5K Runner · Chennai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">As a coach, I recommend Apex to every one of my athletes. The product knowledge is genuine, the prices are fair, and I've never had a quality issue. That track record is rare in India.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:linear-gradient(135deg,#40c8ff,#0060a5)"></div>
+        <div>
+          <div class="author-name">Suresh Anand</div>
+          <div class="author-detail">Certified Triathlon Coach · Mumbai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community-section" id="community">
+  <div class="community-inner">
+    <div class="fade-up">
+      <div class="section-label">Community & Training</div>
+      <h2 class="section-title">FUEL YOUR JOURNEY</h2>
+      <p class="section-sub">Race prep guides, athlete stories, and training content for the Indian endurance community.</p>
+    </div>
+    <div class="race-grid fade-up">
+      <div class="race-card">
+        <div class="race-image" style="background-image:url('https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600&q=80')">
+          <span class="race-tag">Training Guide</span>
+        </div>
+        <div class="race-content">
+          <div class="race-title">How to Build Your First Olympic Distance Training Plan</div>
+          <div class="race-desc">A 16-week breakdown for beginners aiming for their first triathlon. Structured, progressive, and achievable.</div>
+          <a href="#" class="race-link">Read the Guide →</a>
+        </div>
+      </div>
+      <div class="race-card">
+        <div class="race-image" style="background-image:url('https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=600&q=80')">
+          <span class="race-tag">Gear Deep Dive</span>
+        </div>
+        <div class="race-content">
+          <div class="race-title">Garmin vs COROS in 2025: Which Watch Should You Buy?</div>
+          <div class="race-desc">We tested both for 6 months. Here's the honest breakdown with no brand bias — just data.</div>
+          <a href="#" class="race-link">Read Comparison →</a>
+        </div>
+      </div>
+      <div class="race-card">
+        <div class="race-image" style="background-image:url('https://images.unsplash.com/photo-1519311965067-36d3e5f33d39?w=600&q=80')">
+          <span class="race-tag">Athlete Story</span>
+        </div>
+        <div class="race-content">
+          <div class="race-title">From Couch to 70.3: Priya's 18-Month Transformation</div>
+          <div class="race-desc">A software engineer from Hyderabad who started with zero swimming experience and crossed the finish line.</div>
+          <a href="#" class="race-link">Read Her Story →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner fade-up">
+  <div class="cta-banner-left">
+    <div class="cta-banner-title">YOUR NEXT RACE<br>STARTS NOW.</div>
+    <div class="cta-banner-sub">Free shipping on orders over ₹2,999 · COD available · 14-day returns</div>
+  </div>
+  <a href="#products" class="btn-dark">Shop All Gear →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="newsletter-bar fade-up">
+    <div class="newsletter-text">Get <span>early access to drops, race prep guides,</span> and exclusive athlete offers — no spam, ever.</div>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="your@email.com">
+      <button class="newsletter-btn">Join</button>
+    </div>
+  </div>
+
+  <div class="footer-grid fade-up">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div style="width:8px;height:8px;background:var(--orange);border-radius:50%"></div>
+        THE TRI WORLD
+      </div>
+      <p class="footer-tagline">India's premier triathlon store. 12,000+ athletes equipped. 40+ premium brands. 48-hour delivery. Zero compromises on authenticity.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#">𝕏</a>
+        <a class="social-btn" href="#">📸</a>
+        <a class="social-btn" href="#">▶</a>
+        <a class="social-btn" href="#">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Running Gear</a></li>
+        <li><a href="#">Cycling Gear</a></li>
+        <li><a href="#">Swimming Gear</a></li>
+        <li><a href="#">GPS Watches</a></li>
+        <li><a href="#">Nutrition</a></li>
+        <li><a href="#">Bundles & Kits</a></li>
+        <li><a href="#">Bestsellers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Brands</div>
+      <ul class="footer-links">
+        <li><a href="#">Garmin</a></li>
+        <li><a href="#">COROS</a></li>
+        <li><a href="#">2XU</a></li>
+        <li><a href="#">Wahoo</a></li>
+        <li><a href="#">Oakley</a></li>
+        <li><a href="#">Brooks</a></li>
+        <li><a href="#">Maurten</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Beginner's Guide</a></li>
+        <li><a href="#">Size Charts</a></li>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">About The Tri World</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 The Tri World. All rights reserved.</div>
+    <div class="footer-india">
+      <span class="flag">🇮🇳</span>
+      Made for Indian Athletes
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.1;
+    ry += (my - ry) * 0.1;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .product-card, .sport-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '56px';
+      ring.style.height = '56px';
+      ring.style.opacity = '1';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+      ring.style.opacity = '0.6';
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,10,10,0.98)';
+    } else {
+      nav.style.background = 'rgba(10,10,10,0.85)';
+    }
+  });
+
+  // Product tabs
+  document.querySelectorAll('.product-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.product-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Ticker duplicate
+  const tickerInner = document.querySelector('.ticker-inner');
+  tickerInner.innerHTML += tickerInner.innerHTML;
+</script>
+</body>
+</html>
